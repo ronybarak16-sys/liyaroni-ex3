@@ -1,6 +1,8 @@
 # gmail-calendar
 
-A Python MCP server built with the official MCP Python SDK (`FastMCP`) using the `stdio` transport. It provides safe Gmail (read and draft-only) and Google Calendar tools configured for the `Asia/Jerusalem` time zone.
+## Project Overview
+
+`gmail-calendar` is a Python MCP (Model Context Protocol) server built with the official MCP Python SDK (`FastMCP`) using the `stdio` transport and managed with `uv`. It connects an AI assistant to Gmail (read and draft-only) and Google Calendar in the `Asia/Jerusalem` time zone while enforcing strict safety boundaries: no email-sending or deletion tools are exposed, OAuth credentials stay outside the repository via `GOOGLE_PRIVATE_DIR`, secrets are never printed, and no browser window is ever opened by the server.
 
 ## Exposed Tools
 
@@ -74,6 +76,29 @@ The unit tests in `tests/test_gmail_calendar.py` use mocks and do not need a Goo
 ```powershell
 uv run python -m unittest discover -s tests -v
 ```
+
+## Verification & Screenshots
+
+Status: **Verified** — Live Gmail and Google Calendar verification is complete, and proof screenshots are stored in `src/screenshots/`:
+
+- **Gmail Drafts & Coordinator Reply:**
+  - `L07 test` (`1a212e71cf483559`) and `L07 test 2` (`1a212f453fe81ecd` draft / `1a212f6fe3d80f69` sent) to `ronybarak16@gmail.com`.
+  - Meeting coordinator confirmation draft `Re: הגשת דוח סמינריון מחקרי` (`1a212fc009b78c0b`) to `ran.shneor@biu.ac.il` for `2026-12-01 20:00–20:30` (unsent).
+- **Google Calendar Events (`primary`, `Asia/Jerusalem`):**
+  - `MCP works` (`060cih9aek8aqupcm8q44ahplg`) on `2026-12-01T17:00:54+02:00` – `2026-12-01T17:30:54+02:00`.
+  - `זום (קישור בפנים) הכוונה אישית ליה, רוני ורן סמינריון מחקרי ניהול טכנולוגיה` (`2hekhpaeggshk6286pcj5n4nug`) on `2026-12-01T20:00:00+02:00` – `2026-12-01T20:30:00+02:00`.
+
+### Gmail Verification Screenshot
+
+![Gmail Verification Screenshot](src/screenshots/mail.png)
+
+### Google Calendar Verification Screenshot
+
+![Google Calendar Verification Screenshot](src/screenshots/calendar.png)
+
+## Prompt Logs
+
+Individual prompt logs for this project are stored separately (one Markdown file per prompt) under [`docs/prompts/`](docs/prompts/).
 
 ## Prompts Used Today
 
