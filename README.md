@@ -53,6 +53,28 @@ uv run gmail-calendar
 }
 ```
 
+The workspace config actually used with Antigravity is in `.agents/mcp_config.json`. It starts the server through the root `server.py` entry point:
+
+```json
+"args": ["run", "--directory", "C:\\VibeCoding\\L07", "server.py"]
+```
+
+If you cloned the project to a different folder, change the `--directory` path in both examples.
+
+## Testing
+
+`test_server.py` is a smoke test. It starts the server over `stdio`, prints the list of tools, and calls `list_events(days_ahead=1)`. It sets `GOOGLE_PRIVATE_DIR` to `C:\my-private` by itself.
+
+```powershell
+uv run python test_server.py
+```
+
+The unit tests in `tests/test_gmail_calendar.py` use mocks and do not need a Google account:
+
+```powershell
+uv run python -m unittest discover -s tests -v
+```
+
 ## Prompts Used Today
 
 1. Write a Gmail draft to myself with the subject "L06 test" and add a calendar event for today, 4 hours from now, called "MCP works".
